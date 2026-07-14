@@ -1,0 +1,334 @@
+:root {
+  --papel: #efeaf4;
+  --papel-2: #e4dcee;
+  --tinta: #17122e;
+  --azul: #2b49e5;
+  --rosa: #ff3e7a;
+  --amarelo: #ffc93c;
+  --blend: multiply;
+  --linha: rgba(23, 18, 46, 0.16);
+  --grao: 0.5;
+}
+
+[data-bs-theme="dark"] {
+  --papel: #141024;
+  --papel-2: #1d1736;
+  --tinta: #efeaf4;
+  --azul: #6f86ff;
+  --rosa: #ff6b99;
+  --amarelo: #ffd569;
+  --blend: screen;
+  --linha: rgba(239, 234, 244, 0.18);
+  --grao: 0.28;
+}
+
+/* ---------- Base ---------- */
+body {
+  background-color: var(--papel);
+  color: var(--tinta);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Textura de grão: a "impressão" da página */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: var(--grao);
+  mix-blend-mode: var(--blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--amarelo);
+  color: #17122e;
+}
+
+a { color: inherit; }
+
+/* ---------- Tipografia ---------- */
+.mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.display-riso {
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 7.6vw, 5.5rem);
+  margin: 0;
+}
+
+.titulo-secao {
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  margin: 0;
+}
+
+/* Palavras "impressas": cada uma é uma passada de tinta */
+.tinta-azul { color: var(--azul); mix-blend-mode: var(--blend); }
+.tinta-rosa { color: var(--rosa); mix-blend-mode: var(--blend); }
+
+.slab {
+  display: inline-block;
+  background: var(--amarelo);
+  color: #17122e;
+  padding: 0 0.18em 0.06em;
+  transform: rotate(-1.4deg);
+  mix-blend-mode: var(--blend);
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  border-bottom: 1px solid var(--linha);
+  background: var(--papel);
+}
+
+.marca {
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  letter-spacing: 0.04em;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.marca-bloco {
+  width: 16px;
+  height: 16px;
+  background: var(--rosa);
+  box-shadow: 4px 4px 0 var(--azul);
+  mix-blend-mode: var(--blend);
+}
+
+.navbar .nav-link {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta);
+  opacity: 0.72;
+  padding-inline: 0.9rem;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible { opacity: 1; }
+
+.navbar-toggler {
+  border: 1px solid var(--linha);
+  border-radius: 0;
+  padding: 0.35rem 0.55rem;
+}
+
+/* Botão de tema */
+.btn-tema {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--linha);
+  background: transparent;
+  color: var(--tinta);
+  padding: 0.4rem 0.7rem;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.btn-tema:hover { background: var(--papel-2); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-top: clamp(3rem, 8vw, 6rem);
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
+  border-bottom: 1px solid var(--linha);
+}
+
+.hero-lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  max-width: 34ch;
+  opacity: 0.85;
+  margin-top: 1.6rem;
+}
+
+/* Carimbo circular giratório — o elemento de assinatura */
+.carimbo {
+  width: min(240px, 62vw);
+  aspect-ratio: 1;
+  position: relative;
+  margin-inline: auto;
+}
+.carimbo svg { width: 100%; height: 100%; }
+.carimbo-anel {
+  animation: girar 26s linear infinite;
+  transform-origin: 50% 50%;
+}
+.carimbo text {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 7.2px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  fill: var(--tinta);
+}
+.carimbo-nucleo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.carimbo-numero {
+  font-family: "Archivo Black", sans-serif;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--rosa);
+  mix-blend-mode: var(--blend);
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Formulário (CTA) ---------- */
+.assinatura {
+  margin-top: 2.2rem;
+  max-width: 30rem;
+}
+
+.campo-email {
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tinta);
+  padding: 0.85rem 1rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+.campo-email::placeholder { color: var(--tinta); opacity: 0.42; }
+.campo-email:focus {
+  background: transparent;
+  color: var(--tinta);
+  border-color: var(--azul);
+  box-shadow: 4px 4px 0 var(--azul);
+}
+
+.btn-riso {
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+  background: var(--rosa);
+  color: #17122e;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.85rem 1.4rem;
+  box-shadow: 5px 5px 0 var(--tinta);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.btn-riso:hover,
+.btn-riso:focus-visible {
+  background: var(--amarelo);
+  color: #17122e;
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--tinta);
+}
+
+.aviso-form {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  margin-top: 0.85rem;
+  min-height: 1.2rem;
+}
+.aviso-erro { color: var(--rosa); }
+.aviso-ok { color: var(--azul); }
+
+.contagem {
+  margin-top: 1.1rem;
+  opacity: 0.6;
+}
+
+/* ---------- Arquivo / posts ---------- */
+.arquivo { padding-block: clamp(3rem, 7vw, 5rem); }
+
+.post {
+  display: block;
+  height: 100%;
+  padding: 1.5rem 1.4rem 1.7rem;
+  background: var(--papel);
+  border: 2px solid var(--tinta);
+  box-shadow: 6px 6px 0 var(--azul);
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.post:nth-child(2n) { box-shadow: 6px 6px 0 var(--rosa); }
+.post:nth-child(3n) { box-shadow: 6px 6px 0 var(--amarelo); }
+.post:hover,
+.post:focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--tinta);
+}
+
+.post-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  opacity: 0.6;
+  margin-bottom: 0.9rem;
+}
+
+.post-titulo {
+  font-family: "Archivo Black", sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+}
+
+.post-resumo {
+  font-size: 0.98rem;
+  opacity: 0.82;
+  margin: 0;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  border-top: 1px solid var(--linha);
+  padding-block: 2.2rem;
+  opacity: 0.75;
+}
+
+/* ---------- Acessibilidade ---------- */
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.reveal.visivel {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.visivel { opacity: 1; transform: none; transition: none; }
+  .carimbo-anel { animation: none; }
+  .btn-riso, .post { transition: none; }
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CADERNO  — o ofício de escrever, publicado toda quinta</title>
+  <meta name="description" content="Ensaios curtos sobre estrutura, revisão e a coragem de publicar em série. Uma edição por semana, direto no seu e-mail.">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="marca" href="#">
+        <span class="marca-bloco" aria-hidden="true"></span>
+        CADERNO
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button class="btn-tema" id="btnTema" type="button">Modo escuro</button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#menu" aria-controls="menu" aria-expanded="false"
+                aria-label="Abrir menu de navegação">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="menu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#arquivo">Arquivo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#assinar">Assinar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rodape">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="assinar">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-7">
+          <p class="mono reveal mb-4">Edição 042 · Toda quinta-feira</p>
+
+          <h1 class="display-riso reveal" data-atraso="80">
+            O ofício de<br>
+            <span class="tinta-azul">escrever</span>,<br>
+            <span class="slab">impresso</span><br>
+            toda quinta.
+          </h1>
+
+          <p class="hero-lede reveal" data-atraso="200">
+            Ensaios curtos sobre estrutura, revisão e a coragem de publicar
+            capítulo por capítulo. Sem fórmula mágica, sem curso de mil reais.
+            Só oficina.
+          </p>
+
+          <form class="assinatura reveal" id="formAssinatura" data-atraso="280" novalidate>
+            <label class="mono d-block mb-2" for="email">Receba a próxima edição</label>
+            <div class="row g-2">
+              <div class="col-12 col-sm">
+                <input type="email" class="form-control campo-email" id="email"
+                       name="email" placeholder="voce@email.com"
+                       autocomplete="email" aria-describedby="avisoForm">
+              </div>
+              <div class="col-12 col-sm-auto d-grid">
+                <button type="submit" class="btn btn-riso">Quero receber</button>
+              </div>
+            </div>
+            <p class="aviso-form" id="avisoForm" role="status" aria-live="polite"></p>
+            <p class="mono contagem" id="contagem">1.284 assinantes</p>
+          </form>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="carimbo reveal" data-atraso="160" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <defs>
+                <path id="anel" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"></path>
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.35"></circle>
+              <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.35"></circle>
+              <g class="carimbo-anel">
+                <text>
+                  <textPath href="#anel" startOffset="0">
+                    CADERNO · Ofício de escrita · Uma edição por semana ·
+                  </textPath>
+                </text>
+              </g>
+            </svg>
+            <div class="carimbo-nucleo">
+              <span class="carimbo-numero">042</span>
+              <span class="mono">Edição</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main class="arquivo" id="arquivo">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4 reveal">
+        <h2 class="titulo-secao">Edições recentes</h2>
+        <span class="mono" style="opacity:.6">Arquivo aberto · 41 edições</span>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <a class="post reveal" href="#" data-atraso="0">
+            <div class="post-kicker mono"><span>Estrutura</span><span>8 min</span></div>
+            <h3 class="post-titulo">Como sustentar 14 capítulos sem perder o leitor</h3>
+            <p class="post-resumo">O arco não quebra no clímax. Ele quebra no capítulo 7, quando você para de fazer perguntas novas.</p>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <a class="post reveal" href="#" data-atraso="90">
+            <div class="post-kicker mono"><span>Ofício</span><span>5 min</span></div>
+            <h3 class="post-titulo">O primeiro parágrafo é uma promessa</h3>
+            <p class="post-resumo">Tudo que você abre na primeira página, o leitor cobra na última. Escolha bem o que promete.</p>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <a class="post reveal" href="#" data-atraso="180">
+            <div class="post-kicker mono"><span>Bastidores</span><span>6 min</span></div>
+            <h3 class="post-titulo">Publicar em série muda o que você escreve</h3>
+            <p class="post-resumo">Quando o capítulo sai antes do livro terminar, o gancho deixa de ser truque e vira estrutura.</p>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <a class="post reveal" href="#" data-atraso="270">
+            <div class="post-kicker mono"><span>Revisão</span><span>7 min</span></div>
+            <h3 class="post-titulo">Cortar 20% do manuscrito sem matar a voz</h3>
+            <p class="post-resumo">Corte advérbio, corte explicação, nunca corte hesitação. É nela que o personagem respira.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape" id="rodape">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <p class="mono mb-0">CADERNO · Feito em Santa Catarina</p>
+        <ul class="nav mono">
+          <li class="nav-item"><a class="nav-link px-2" href="#">Instagram</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="#">Wattpad</a></li>
+          <li class="nav-item"><a class="nav-link px-2" href="#">contato@caderno.com.br</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>
